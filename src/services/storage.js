@@ -52,3 +52,19 @@ export function getNotes() {
 export function storeNotes(notes) {
   writeJSON(NOTES_KEY, notes);
 }
+// Ключ и тема по умолчанию
+const THEME_KEY = "cozy-theme";
+const DEFAULT_THEME = "autumn";
+
+// Возвращаем сохранённую тему или осень по умолчанию
+export function getTheme() {
+  return readJSON(THEME_KEY, DEFAULT_THEME);
+}
+
+// Сохраняем выбранную тему
+export function storeTheme(theme) {
+  writeJSON(THEME_KEY, theme);
+}
+export function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}

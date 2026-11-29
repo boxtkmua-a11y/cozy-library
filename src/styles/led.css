@@ -1,0 +1,108 @@
+/* ===== Основная тема: тёмный фон + светодиодная подсветка (янтарь) ===== */
+:root[data-theme="main"] {
+  /* --- ЦВЕТ ПОДСВЕТКИ --- */
+  --accent-rgb: 255, 160, 70;
+  --accent-light-rgb: 255, 205, 140;
+  --color-on-accent: #170c04;
+  /* ---------------------- */
+
+  --accent-light: rgb(var(--accent-light-rgb));
+  --purple-rgb: var(--accent-rgb);
+  --color-primary: rgb(var(--accent-rgb));
+  --color-primary-light: rgb(var(--accent-light-rgb));
+  --color-primary-soft: rgba(var(--accent-rgb), 0.16);
+  --color-purple: rgb(var(--accent-rgb));
+  --color-purple-soft: rgba(var(--accent-rgb), 0.16);
+  --color-gold: rgb(var(--accent-light-rgb));
+  --color-gold-soft: rgba(var(--accent-light-rgb), 0.16);
+
+  --surface-rgb: 22, 19, 22;
+  --surface-deep-rgb: 11, 10, 11;
+  --color-background: #0b0909;
+  --color-background-deep: #070606;
+  --gradient-main: radial-gradient(
+      ellipse 45% 70% at 0% 55%,
+      rgba(var(--accent-rgb), 0.12),
+      transparent 70%
+    ),
+    linear-gradient(165deg, #090808, #0f0d0f 60%, #151217);
+}
+
+/* Цвет ленты: по умолчанию берётся из акцента темы */
+:root {
+  --led-rgb: var(--accent-rgb);
+}
+
+/* Лето: лента бирюзовая, под цвет фона (кнопки остаются золотыми) */
+:root[data-theme="summer"] {
+  --led-rgb: 110, 230, 210;
+}
+
+/* ===== Сайдбар: лента по внутреннему краю (правая сторона) ===== */
+:root .sidebar {
+  box-shadow: inset -2px 0 0 rgba(var(--led-rgb), 0.95),
+    inset -22px 0 36px -22px rgba(var(--led-rgb), 0.5),
+    26px 0 54px -22px rgba(var(--led-rgb), 0.6), 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+:root .sidebar-item.active {
+  background: rgba(var(--led-rgb), 0.14);
+  box-shadow: inset 2px 0 0 rgb(var(--led-rgb)),
+    0 0 20px -4px rgba(var(--led-rgb), 0.6);
+}
+
+/* ===== Шапка, поле поиска, карточки: лента по нижнему краю ===== */
+:root .header,
+:root .search-bar,
+:root .book-card,
+:root .reading-section,
+:root .reading-content,
+:root .quote-card,
+:root .theme-card,
+:root .notes-card,
+:root .notes-form,
+:root .notes-stat {
+  box-shadow: inset 0 -1px 0 rgba(var(--led-rgb), 0.6),
+    0 14px 30px -16px rgba(var(--led-rgb), 0.55), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+:root .theme-card.active {
+  box-shadow: inset 0 0 0 1px rgba(var(--led-rgb), 0.9),
+    0 0 28px -4px rgba(var(--led-rgb), 0.65);
+}
+
+/* ===== Поля ввода: лента снизу, при фокусе ярче ===== */
+:root input,
+:root textarea,
+:root select {
+  box-shadow: inset 0 -1px 0 rgba(var(--led-rgb), 0.5),
+    0 8px 20px -12px rgba(var(--led-rgb), 0.5);
+}
+
+:root input:focus,
+:root textarea:focus,
+:root select:focus {
+  box-shadow: inset 0 -2px 0 rgb(var(--led-rgb)),
+    0 10px 26px -10px rgba(var(--led-rgb), 0.9);
+}
+
+/* ===== Кнопки: яркий ореол ===== */
+:root .search-bar button,
+:root .continue-button,
+:root .add-button,
+:root .library-button,
+:root .menu-button,
+:root .notes-add-button,
+:root .notes-save-button {
+  box-shadow: 0 0 0 1px rgba(var(--led-rgb), 0.6),
+    0 0 18px rgba(var(--led-rgb), 0.65);
+}
+
+:root .search-bar button:hover,
+:root .continue-button:hover,
+:root .add-button:hover,
+:root .notes-add-button:hover,
+:root .notes-save-button:hover {
+  box-shadow: 0 0 0 1px rgba(var(--led-rgb), 0.9),
+    0 0 28px rgba(var(--led-rgb), 0.9);
+}

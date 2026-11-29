@@ -9,10 +9,10 @@
 
   background: radial-gradient(
       circle at 70% 20%,
-      rgba(217, 107, 155, 0.1),
+      rgba(var(--accent-rgb), 0.1),
       transparent 35%
     ),
-    #100d16;
+    transparent;
 
   color: #f4edf5;
 }
@@ -39,7 +39,7 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
 
-  background: rgba(16, 13, 22, 0.62);
+  background: rgba(var(--surface-deep-rgb), 0.62);
 
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -76,9 +76,9 @@
 
 .reader-back:hover,
 .reader-settings:hover {
-  background: rgba(217, 107, 155, 0.1);
-  border-color: rgba(237, 141, 181, 0.28);
-  color: #f4ddea;
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: rgba(var(--accent-light-rgb), 0.28);
+  color: var(--color-text);
   transform: translateY(-2px);
 }
 
@@ -95,7 +95,7 @@
   gap: 8px;
   flex-wrap: wrap;
 
-  background: rgba(31, 24, 40, 0.96);
+  background: rgba(var(--surface-rgb), 0.96);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
 
@@ -111,7 +111,7 @@
 .reader-settings-panel p {
   width: 100%;
   margin: 0 0 6px;
-  color: #f4ddea;
+  color: var(--color-text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -119,9 +119,9 @@
 .reader-settings-panel button {
   min-height: 36px;
   padding: 7px 12px;
-  border: 1px solid rgba(237, 141, 181, 0.28);
+  border: 1px solid rgba(var(--accent-light-rgb), 0.28);
   border-radius: 9px;
-  background: rgba(217, 107, 155, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   color: #f4edf5;
   cursor: pointer;
 }
@@ -155,7 +155,7 @@
 
 .reader-label {
   margin-bottom: 12px;
-  color: #ed8db5;
+  color: var(--accent-light);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 3px;
@@ -237,7 +237,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
 
-  background: rgba(16, 13, 22, 0.9);
+  background: rgba(var(--surface-deep-rgb), 0.9);
 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -253,7 +253,7 @@
 }
 
 .reader-progress strong {
-  color: #ed8db5;
+  color: var(--accent-light);
   font-weight: 600;
 }
 
@@ -284,7 +284,7 @@
 .reader-page.light {
   background: radial-gradient(
       circle at 70% 20%,
-      rgba(217, 107, 155, 0.08),
+      rgba(var(--accent-rgb), 0.08),
       transparent 35%
     ),
     #eee9e4;

@@ -35,9 +35,9 @@
 .book-card:hover {
   transform: translateY(-5px);
 
-  border-color: rgba(237, 141, 181, 0.3);
+  border-color: rgba(var(--accent-light-rgb), 0.3);
 
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3), 0 0 28px rgba(217, 107, 155, 0.08),
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.3), 0 0 28px rgba(var(--accent-rgb), 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -115,23 +115,23 @@
 
   padding: 10px 12px;
 
-  border: 1px solid rgba(237, 141, 181, 0.28);
+  border: 1px solid rgba(var(--accent-light-rgb), 0.28);
   border-radius: 11px;
 
   background: linear-gradient(
     135deg,
-    rgba(217, 107, 155, 0.13),
-    rgba(156, 122, 199, 0.1)
+    rgba(var(--accent-rgb), 0.13),
+    rgba(var(--purple-rgb), 0.1)
   );
 
-  color: #f4ddea;
+  color: var(--color-text);
 
   font-size: 12px;
   font-weight: 500;
 
   cursor: pointer;
 
-  box-shadow: 0 6px 18px rgba(217, 107, 155, 0.06);
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.06);
 
   transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease,
     transform 0.35s ease, box-shadow 0.35s ease;
@@ -140,17 +140,17 @@
 .add-button:hover {
   background: linear-gradient(
     135deg,
-    rgba(217, 107, 155, 0.22),
-    rgba(156, 122, 199, 0.18)
+    rgba(var(--accent-rgb), 0.22),
+    rgba(var(--purple-rgb), 0.18)
   );
 
-  border-color: rgba(237, 141, 181, 0.46);
+  border-color: rgba(var(--accent-light-rgb), 0.46);
 
-  color: #ffe8f3;
+  color: var(--color-text);
 
   transform: translateY(-2px);
 
-  box-shadow: 0 9px 25px rgba(217, 107, 155, 0.14);
+  box-shadow: 0 9px 25px rgba(var(--accent-rgb), 0.14);
 }
 
 /* =========================================================
@@ -164,10 +164,10 @@
 
   padding: 10px 12px;
 
-  border: 1px solid rgba(217, 107, 155, 0.45);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
   border-radius: 11px;
 
-  background: rgba(217, 107, 155, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 
   color: #f4edf5;
 
@@ -181,15 +181,15 @@
 }
 
 .remove-button:hover {
-  background: rgba(217, 107, 155, 0.18);
+  background: rgba(var(--accent-rgb), 0.18);
 
-  border-color: rgba(237, 141, 181, 0.6);
+  border-color: rgba(var(--accent-light-rgb), 0.6);
 
-  color: #ffe8f3;
+  color: var(--color-text);
 
   transform: translateY(-2px);
 
-  box-shadow: 0 8px 24px rgba(217, 107, 155, 0.18);
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.18);
 }
 
 /* =========================================================
