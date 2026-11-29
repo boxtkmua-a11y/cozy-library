@@ -10,6 +10,7 @@ import Search from "./pages/Search";
 import BookDetails from "./pages/BookDetails";
 import Reader from "./pages/Reader";
 import Notes from "./pages/Notes";
+import Settings from "./pages/Settings";
 
 import "./App.css";
 
@@ -17,7 +18,6 @@ import "./App.css";
 const sectionTitles = {
   favorites: "Избранное",
   audiobooks: "Аудиокниги",
-  settings: "Настройки",
 };
 
 function App() {
@@ -126,15 +126,7 @@ function App() {
             </main>
           }
         />
-        <Route
-          path="/settings"
-          element={
-            <main className="section-placeholder">
-              <h1>{sectionTitles.settings}</h1>
-              <p>Этот раздел мы скоро наполним функциональностью.</p>
-            </main>
-          }
-        />
+        <Route path="/settings" element={<Settings />} />
         <Route
           path="/book-details"
           element={
