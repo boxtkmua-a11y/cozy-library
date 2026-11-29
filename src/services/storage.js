@@ -65,3 +65,6 @@ export function getTheme() {
 export function storeTheme(theme) {
   writeJSON(THEME_KEY, theme);
 }
+export function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}

@@ -6,6 +6,7 @@ import { getTheme } from "./services/storage";
 
 import "./index.css";
 import App from "./App.jsx";
+import "./styles/led.css";
 
 // Применяем сохранённую тему до первой отрисовки, чтобы не было мигания
 document.documentElement.dataset.theme = getTheme();

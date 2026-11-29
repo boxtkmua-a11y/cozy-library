@@ -4,7 +4,7 @@
   min-height: calc(100vh - 83px);
   padding: 70px 60px 80px 290px;
   overflow: hidden;
-  background: #100d16;
+  background: transparent;
   color: #f4edf5;
 }
 
@@ -17,7 +17,7 @@
   top: 80px;
   right: -180px;
   border-radius: 50%;
-  background: rgba(156, 122, 199, 0.1);
+  background: rgba(var(--purple-rgb), 0.1);
   filter: blur(100px);
   pointer-events: none;
 }
@@ -31,7 +31,7 @@
   left: 180px;
   bottom: -180px;
   border-radius: 50%;
-  background: rgba(217, 107, 155, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
   filter: blur(100px);
   pointer-events: none;
 }
@@ -47,12 +47,12 @@
 /* Маленькая подпись над заголовком */
 .library-label {
   margin: 0 0 14px;
-  color: #ed8db5;
+  color: var(--accent-light);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 5px;
   text-transform: uppercase;
-  text-shadow: 0 0 14px rgba(217, 107, 155, 0.25);
+  text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.25);
 }
 
 /* Основной заголовок */
@@ -63,7 +63,7 @@
   font-weight: 600;
   line-height: 1;
   color: #f4edf5;
-  text-shadow: 0 0 25px rgba(217, 107, 155, 0.16);
+  text-shadow: 0 0 25px rgba(var(--accent-rgb), 0.16);
 }
 
 /* Подзаголовок */

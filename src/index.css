@@ -48,7 +48,7 @@ body::after {
   height: 450px;
   bottom: -120px;
   right: -120px;
-  background: rgba(217, 154, 69, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   border-radius: 50%;
   filter: blur(110px);
   pointer-events: none;
