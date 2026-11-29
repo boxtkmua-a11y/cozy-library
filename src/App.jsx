@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, useNavigate } from "react-router-dom";
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
@@ -22,8 +22,6 @@ const sectionTitles = {
 
 function App() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const page = location.pathname === "/" ? "home" : location.pathname.slice(1);
   const [selectedBook, setSelectedBook] = useState(null);
 
   // Храним состояние мобильного меню
@@ -86,18 +84,7 @@ function App() {
       />
 
       {/* Боковое меню */}
-      <Sidebar
-        page={page}
-        isMenuOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        onHomeClick={() => navigateTo("home")}
-        onSearchClick={() => navigateTo("search")}
-        onLibraryClick={() => navigateTo("library")}
-        onFavoritesClick={() => navigateTo("favorites")}
-        onNotesClick={() => navigateTo("notes")}
-        onAudiobooksClick={() => navigateTo("audiobooks")}
-        onSettingsClick={() => navigateTo("settings")}
-      />
+      <Sidebar isMenuOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       <Routes>
         <Route
@@ -126,6 +113,24 @@ function App() {
           element={
             <main className="section-placeholder">
               <h1>{sectionTitles.favorites}</h1>
+              <p>Этот раздел мы скоро наполним функциональностью.</p>
+            </main>
+          }
+        />
+        <Route
+          path="/audiobooks"
+          element={
+            <main className="section-placeholder">
+              <h1>{sectionTitles.audiobooks}</h1>
+              <p>Этот раздел мы скоро наполним функциональностью.</p>
+            </main>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <main className="section-placeholder">
+              <h1>{sectionTitles.settings}</h1>
               <p>Этот раздел мы скоро наполним функциональностью.</p>
             </main>
           }

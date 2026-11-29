@@ -1,17 +1,22 @@
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
-function Sidebar({
-  page,
-  isMenuOpen,
-  onClose,
-  onHomeClick,
-  onSearchClick,
-  onLibraryClick,
-  onFavoritesClick,
-  onNotesClick,
-  onAudiobooksClick,
-  onSettingsClick,
-}) {
+// Список разделов меню. Чтобы добавить раздел, добавь сюда одну строку.
+const navItems = [
+  { to: "/", label: "Главная", icon: "⌂", end: true },
+  { to: "/search", label: "Поиск", icon: "⌕" },
+  { to: "/library", label: "Моя библиотека", icon: "▣" },
+  { to: "/favorites", label: "Избранное", icon: "♡" },
+  { to: "/notes", label: "Заметки", icon: "✎" },
+  { to: "/audiobooks", label: "Аудиокниги", icon: "♫" },
+];
+
+// NavLink сам определяет, открыта ли его страница, и передаёт это в isActive
+function getClassName({ isActive }) {
+  return `sidebar-item ${isActive ? "active" : ""}`;
+}
+
+function Sidebar({ isMenuOpen, onClose }) {
   return (
     <>
       {/* Затемнение за открытым меню */}
@@ -39,72 +44,31 @@ function Sidebar({
 
         {/* Основные разделы приложения */}
         <nav className="sidebar-nav">
-          <button
-            className={`sidebar-item ${page === "home" ? "active" : ""}`}
-            onClick={onHomeClick}
-            aria-current={page === "home" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">⌂</span>
-            <span>Главная</span>
-          </button>
-
-          <button
-            className={`sidebar-item ${page === "search" ? "active" : ""}`}
-            onClick={onSearchClick}
-            aria-current={page === "search" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">⌕</span>
-            <span>Поиск</span>
-          </button>
-
-          <button
-            className={`sidebar-item ${page === "library" ? "active" : ""}`}
-            onClick={onLibraryClick}
-            aria-current={page === "library" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">▣</span>
-            <span>Моя библиотека</span>
-          </button>
-
-          <button
-            className={`sidebar-item ${page === "favorites" ? "active" : ""}`}
-            onClick={onFavoritesClick}
-            aria-current={page === "favorites" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">♡</span>
-            <span>Избранное</span>
-          </button>
-
-          <button
-            className={`sidebar-item ${page === "notes" ? "active" : ""}`}
-            onClick={onNotesClick}
-            aria-current={page === "notes" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">✎</span>
-            <span>Заметки</span>
-          </button>
-
-          <button
-            className={`sidebar-item ${page === "audiobooks" ? "active" : ""}`}
-            onClick={onAudiobooksClick}
-            aria-current={page === "audiobooks" ? "page" : undefined}
-          >
-            <span className="sidebar-icon">♫</span>
-            <span>Аудиокниги</span>
-          </button>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={onClose}
+              className={getClassName}
+            >
+              <span className="sidebar-icon">{item.icon}</span>
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
         </nav>
 
         {/* Настройки приложения */}
-        <button
-          className={`sidebar-item sidebar-settings ${
-            page === "settings" ? "active" : ""
-          }`}
-          onClick={onSettingsClick}
-          aria-current={page === "settings" ? "page" : undefined}
+        <NavLink
+          to="/settings"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `sidebar-item sidebar-settings ${isActive ? "active" : ""}`
+          }
         >
           <span className="sidebar-icon">⚙</span>
           <span>Настройки</span>
-        </button>
+        </NavLink>
       </aside>
     </>
   );
